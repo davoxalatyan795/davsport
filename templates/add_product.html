@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-form" style="max-width: 600px; margin: 40px auto;">
+    <h2 style="margin-bottom: 24px;">{{ _('list_new') }}</h2>
+    <form action="{{ url_for('add_product') }}" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="title">{{ _('product_name') }}</label>
+            <input type="text" id="title" name="title" placeholder="{{ _('product_name') }}" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+                <label for="price">{{ _('price') }} (֏)</label>
+                <input type="number" step="0.01" id="price" name="price" placeholder="25000" required>
+            </div>
+            <div class="form-group">
+                <label for="category">{{ _('catalog') }}</label>
+                <select id="category" name="category" required>
+                    <option value="Protein">{{ _('protein') }}</option>
+                    <option value="Creatine">{{ _('creatine') }}</option>
+                    <option value="Gainer">{{ _('gainer') }}</option>
+                    <option value="Vitamins">{{ _('vitamins') }}</option>
+                    <option value="Other">{{ _('other') }}</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">{{ _('description') }}</label>
+            <textarea id="description" name="description" rows="5" placeholder="{{ _('description') }}..." required style="width: 100%;"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="images">{{ _('add_more') }}</label>
+            <input type="file" id="image-input" name="images" accept="image/*" multiple required>
+            <div id="image-preview" style="display: flex; flex-wrap: wrap; margin-top: 10px; gap: 10px;"></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">{{ _('add_product') }}</button>
+    </form>
+</div>
+{% endblock %}

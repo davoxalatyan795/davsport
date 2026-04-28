@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-form" style="max-width: 700px; margin: 40px auto;">
+    <h2 style="margin-bottom: 24px;">{{ _('edit_title') }}</h2>
+    <form action="{{ url_for('edit_product', id=product.id) }}" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="title">{{ _('product_name') }}</label>
+            <input type="text" id="title" name="title" value="{{ product.title }}" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="form-group">
+                <label for="price">{{ _('price') }} (֏)</label>
+                <input type="number" step="0.01" id="price" name="price" value="{{ product.price }}" required>
+            </div>
+            <div class="form-group">
+                <label for="category">{{ _('catalog') }}</label>
+                <select id="category" name="category" required>
+                    <option value="Protein" {% if product.category == 'Protein' %}selected{% endif %}>{{ _('protein') }}</option>
+                    <option value="Creatine" {% if product.category == 'Creatine' %}selected{% endif %}>{{ _('creatine') }}</option>
+                    <option value="Gainer" {% if product.category == 'Gainer' %}selected{% endif %}>{{ _('gainer') }}</option>
+                    <option value="Vitamins" {% if product.category == 'Vitamins' %}selected{% endif %}>{{ _('vitamins') }}</option>
+                    <option value="Other" {% if product.category == 'Other' %}selected{% endif %}>{{ _('other') }}</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">{{ _('description') }}</label>
+            <textarea id="description" name="description" rows="5" required style="width: 100%;">{{ product.description }}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>{{ _('current_images') }}</label>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                {% for img in images %}
+                    <div style="position: relative;">
+                        <img src="{{ url_for('static', filename='uploads/' + img.image_path) }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px;">
+                        <button type="submit" formaction="{{ url_for('delete_image', img_id=img.id) }}" class="btn btn-danger" style="position: absolute; top: -5px; right: -5px; padding: 4px 8px; font-size: 0.6rem; border-radius: 50%;">X</button>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="images">{{ _('add_more') }}</label>
+            <input type="file" id="image-input" name="images" accept="image/*" multiple>
+            <div id="image-preview" style="display: flex; flex-wrap: wrap; margin-top: 10px; gap: 10px;"></div>
+        </div>
+
+        <div style="display: flex; gap: 16px; margin-top: 24px;">
+            <button type="submit" class="btn btn-primary" style="flex-grow: 1;">{{ _('save') }}</button>
+            <a href="{{ url_for('product', id=product.id) }}" class="btn btn-outline">{{ _('cancel') }}</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

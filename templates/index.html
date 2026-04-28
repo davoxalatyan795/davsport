@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="search-container">
+    <h1 style="font-size: 2.5rem; margin-bottom: 20px;">{% if lang == 'hy' %}Գտեք ձեր ուժը:{% elif lang == 'ru' %}Найдите свою силу.{% else %}Find your strength.{% endif %}</h1>
+    <form action="{{ url_for('index') }}" method="GET" class="search-box">
+        <input type="text" name="q" placeholder="{{ _('search_placeholder') }}" value="{{ q }}">
+        <select name="cat" style="width: auto;">
+            <option value="All" {% if cat == 'All' %}selected{% endif %}>{{ _('all_categories') }}</option>
+            <option value="Protein" {% if cat == 'Protein' %}selected{% endif %}>{{ _('protein') }}</option>
+            <option value="Creatine" {% if cat == 'Creatine' %}selected{% endif %}>{{ _('creatine') }}</option>
+            <option value="Gainer" {% if cat == 'Gainer' %}selected{% endif %}>{{ _('gainer') }}</option>
+            <option value="Vitamins" {% if cat == 'Vitamins' %}selected{% endif %}>{{ _('vitamins') }}</option>
+            <option value="Other" {% if cat == 'Other' %}selected{% endif %}>{{ _('other') }}</option>
+        </select>
+        <button type="submit" class="btn btn-primary">{{ _('search') }}</button>
+    </form>
+</div>
+
+<div class="product-grid">
+    {% for product in products %}
+        <a href="{{ url_for('product', id=product.id) }}" class="product-card">
+            <div class="card-img-wrapper">
+                <img src="{{ url_for('static', filename='uploads/' + (product.main_image if product.main_image else 'placeholder.webp')) }}" alt="{{ product.title }}" class="card-img">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">{{ product.title }}</h3>
+                <p class="card-price">{{ product.price }} ֏</p>
+            </div>
+        </a>
+    {% else %}
+        <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: var(--text-secondary);">
+            <p>{{ _('no_products') }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

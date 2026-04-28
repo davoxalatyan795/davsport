@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="seller-header">
+    <div>
+        <h1 style="font-size: 2.2rem; margin-bottom: 8px;">{{ seller.first_name }} {{ seller.last_name }}{{ _('seller_shop') }}</h1>
+        <p style="color: var(--text-secondary);">{{ _('browse_all') }}</p>
+    </div>
+    {% if session.get('user_id') == seller.id %}
+        <a href="{{ url_for('add_product') }}" class="btn btn-primary">+ {{ _('add_product') }}</a>
+    {% endif %}
+</div>
+
+<div class="product-grid" style="margin-top: 40px;">
+    {% for product in products %}
+        <a href="{{ url_for('product', id=product.id) }}" class="product-card">
+            <div class="card-img-wrapper">
+                <img src="{{ url_for('static', filename='uploads/' + (product.main_image if product.main_image else 'placeholder.webp')) }}" alt="{{ product.title }}" class="card-img">
+            </div>
+            <div class="card-content">
+                <h3 class="card-title">{{ product.title }}</h3>
+                <p class="card-price">{{ product.price }} ֏</p>
+            </div>
+        </a>
+    {% else %}
+        <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: var(--text-secondary);">
+            <p>{{ _('no_products') }}</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

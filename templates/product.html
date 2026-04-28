@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="product-detail">
+    <div class="gallery">
+        <div class="main-image-container">
+            <img id="main-img" src="{{ url_for('static', filename='uploads/' + (images[0].image_path if images else 'placeholder.webp')) }}" alt="{{ product.title }}" class="main-image">
+        </div>
+        <div class="thumbnails">
+            {% for img in images %}
+                <div class="thumb {% if loop.first %}active{% endif %}">
+                    <img src="{{ url_for('static', filename='uploads/' + img.image_path) }}" alt="Preview">
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="product-info">
+        <div class="info-box glass">
+            <span class="category-tag">{{ _(product.category.lower()) }}</span>
+            <h1 style="font-size: 2rem; margin-bottom: 12px;">{{ product.title }}</h1>
+            <p class="card-price" style="font-size: 2rem; margin-bottom: 24px;">{{ product.price }} ֏</p>
+            
+            <div class="product-description">
+                <h4 style="color: var(--text-primary); margin-bottom: 8px;">{{ _('description') }}</h4>
+                <p>{{ product.description }}</p>
+            </div>
+
+            <div class="seller-profile">
+                <div class="seller-avatar" style="width: 48px; height: 48px; background: var(--accent-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem;">
+                    {{ product.first_name[0] }}{{ product.last_name[0] }}
+                </div>
+                <div class="seller-info">
+                    <h4>{{ product.first_name }} {{ product.last_name }}</h4>
+                    <a href="{{ url_for('seller', id=product.user_id) }}" style="color: var(--accent-color); text-decoration: none; font-size: 0.85rem;">{{ _('view_all') }}</a>
+                </div>
+            </div>
+
+            <div style="margin-top: 32px; display: flex; gap: 16px;">
+                <button id="show-phone-btn" class="btn btn-primary" data-phone="{{ product.phone }}" style="flex-grow: 1;">{{ _('show_phone') }}</button>
+                {% if session.get('user_id') == product.user_id %}
+                    <a href="{{ url_for('edit_product', id=product.id) }}" class="btn btn-outline">{{ _('edit') }}</a>
+                {% endif %}
+            </div>
+            {% if session.get('user_id') == product.user_id %}
+                <form action="{{ url_for('delete_product', id=product.id) }}" method="POST" onsubmit="return confirm('Delete this product?');" style="margin-top: 16px;">
+                    <button type="submit" class="btn btn-danger" style="width: 100%;">{{ _('delete') }}</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
